@@ -100,3 +100,21 @@ jobs:
             semgrep.sarif
           if-no-files-found: error
           retention-days: 14
+      - name: Scan PHP source
+        run: |
+          test -d app/src
+          "$RUNNER_TEMP/semgrep/bin/semgrep" scan \
+            --config=p/php \
+            --strict \
+            --metrics=off \
+            --json-output=semgrep.json \
+            --sarif-output=semgrep.sarif \
+            app
+
+      - name: Check security gate
+        run: |
+          test -s semgrep.json
+          jq -e '
+            (.paths.scanned | length > 0)
+            and all(.results[]; .extra.severity != "ERROR")
+          ' semgrep.json
