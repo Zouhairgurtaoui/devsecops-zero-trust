@@ -1,2 +1,4 @@
 
 /infra/sonarqube/.env
+
+/infra/sonarqube/.secrets/

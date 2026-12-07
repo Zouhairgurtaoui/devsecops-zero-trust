@@ -37,3 +37,22 @@ The dashboard opened successfully.
 Application analysis has not been configured yet.
 
 ![SonarQube dashboard](images/04-sonarqube-dashboard.png)
+
+## Temporary public access
+
+Cloudflare Quick Tunnel exposes SonarQube through a temporary HTTPS URL.
+The URL changes when the tunnel is recreated.
+
+The `url-sync` service checks the tunnel every 15 seconds and updates
+SonarQube's server base URL when needed.
+
+Its administrator token is mounted as a Compose secret from
+`infra/sonarqube/.secrets/sonar-admin-token`. This directory is excluded
+from Git.
+
+## Validation
+
+Restarting `cloudflared` generated a different URL.
+The helper detected it and updated SonarQube automatically.
+
+![Automatic URL update](images/06-sonarqube-url-sync.png)

@@ -1,5 +1,7 @@
 name: devsecops-sonar
-
+secrets:
+  sonar_admin_token:
+    file: ./.secrets/sonar-admin-token
 services:
   db:
     image: ${POSTGRES_IMAGE:?Set POSTGRES_IMAGE in .env}
@@ -35,9 +37,45 @@ services:
         soft: 131072
         hard: 131072
       nproc: 8192
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --url
+      - http://sonarqube:9000
+      - --metrics
+      - 0.0.0.0:20241
+    depends_on:
+      - sonarqube
+    restart: unless-stopped
 
+  url-sync:
+    image: ${URL_SYNC_IMAGE:?Set URL_SYNC_IMAGE in .env}
+    user: "${URL_SYNC_UID:?Set URL_SYNC_UID}:${URL_SYNC_GID:?Set URL_SYNC_GID}"
+    command: ["node", "/opt/sync-url.mjs"]
+    depends_on:
+      - sonarqube
+      - cloudflared
+    volumes:
+      - type: bind
+        source: ./sync-url.mjs
+        target: /opt/sync-url.mjs
+        read_only: true
+        bind:
+          create_host_path: false
+    secrets:
+      - sonar_admin_token
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
 volumes:
   postgres_data:
   sonarqube_data:
   sonarqube_extensions:
   sonarqube_logs:
+
+  
