@@ -1,0 +1,7 @@
+# Reason: Static OAuth examples in wallabag's API tutorial.
+# Owner: Zouhair Guertaoui
+# Review by: 2027-01-06 (manual review)
+
+948c66b5f27edfa2d7f7387729dccb3a97760c54:app/src/Wallabag/CoreBundle/Resources/views/Developer/howto_app.html.twig:generic-api-key:19
+948c66b5f27edfa2d7f7387729dccb3a97760c54:app/src/Wallabag/CoreBundle/Resources/views/Developer/howto_app.html.twig:generic-api-key:36
+948c66b5f27edfa2d7f7387729dccb3a97760c54:app/src/Wallabag/CoreBundle/Resources/views/Developer/howto_app.html.twig:generic-api-key:38
